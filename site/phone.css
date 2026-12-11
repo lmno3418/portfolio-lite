@@ -1,0 +1,40 @@
+/* Live-stats dashboard (phone.html only). Scoped under .dash and prefixed d- so it cannot clash with style.css.
+   Written for the phone's own Chrome 55: flexbox + margins, no grid, no flex gap. */
+.dash { --dcard: #0a1d22; --dline: rgba(255,255,255,.1); --dim: rgba(250,249,246,.62);
+  --ok: #22c55e; --warn: #f59e0b; --bad: #ef4444; --violet: #a78bfa; }
+.dash .d-row { display: flex; flex-wrap: wrap; margin: 0 -5px; }
+.dash .d-row > * { margin: 5px; }
+.dash h2 { font-size: .78rem; margin: 0; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+.dash .d-card { background: var(--dcard); border: 1px solid var(--dline); border-radius: 12px; padding: 12px 14px; }
+.dash .d-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; margin: 0 5px 4px; color: var(--dim); font-size: .85rem; }
+.dash .d-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--dim); margin-right: 6px; vertical-align: middle; }
+.dash .on .d-dot { background: var(--ok); } .dash .off .d-dot { background: var(--bad); }
+.dash .d-pill { border: 1px solid var(--dline); border-radius: 20px; padding: 3px 12px; font-size: .82rem; background: var(--dcard); }
+.dash .d-g { flex: 1 1 118px; text-align: center; }
+.dash .d-g svg { width: 100%; max-width: 120px; height: auto; display: block; margin: 6px auto 2px; }
+.dash .ring-bg { fill: none; stroke: rgba(255,255,255,.1); stroke-width: 9; }
+.dash .ring { fill: none; stroke-width: 9; stroke-linecap: round; stroke-dasharray: 0 226.2; transition: stroke-dasharray .6s; }
+.dash .gv { font-size: 1.45rem; font-weight: 700; line-height: 1.1; }
+.dash .gs { font-size: .78rem; color: var(--dim); }
+.dash .d-chart { flex: 1 1 420px; }
+.dash .d-chart .top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+.dash .d-chart .now { font-size: 1.15rem; font-weight: 700; }
+.dash .d-chart svg { width: 100%; height: 92px; display: block; }
+.dash .grid-line { stroke: rgba(255,255,255,.08); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.dash .l { fill: none; stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.dash .axis { display: flex; justify-content: space-between; font-size: .72rem; color: var(--dim); margin-top: 3px; }
+.dash .key b { display: inline-block; width: 10px; height: 3px; margin: 0 5px 3px 10px; vertical-align: middle; }
+.dash .d-bar { height: 12px; border-radius: 6px; background: rgba(255,255,255,.1); overflow: hidden; margin: 8px 0 6px; }
+.dash .d-bar i { display: block; height: 100%; width: 0; transition: width .6s; }
+.dash dl { display: flex; flex-wrap: wrap; margin: 6px 0 0; }
+.dash dt, .dash dd { margin: 0; padding: 5px 0; border-top: 1px solid var(--dline); }
+.dash dt { width: 55%; color: var(--dim); } .dash dd { width: 45%; text-align: right; font-weight: 600; }
+.dash .d-det { flex: 1 1 280px; }
+.dash .d-note { display: none; border-color: var(--warn); margin: 5px; }
+.dash .d-note.show { display: block; }
+.dash .d-foot { color: var(--dim); font-size: .78rem; margin: 8px 5px 0; }
+
+/* How-it-works part */
+.specs { display: flex; flex-wrap: wrap; margin: 0 -0.625rem; }
+.specs > * { flex: 1 1 280px; margin: 0.625rem; min-width: 0; }
+.lead { font-size: 1.15rem; max-width: 60ch; }

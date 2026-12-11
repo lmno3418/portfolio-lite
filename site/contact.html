@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact – Ashish Mali</title>
+<meta name="theme-color" content="#011013">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+<script src="main.js" defer></script>
+</head>
+<body>
+<header class="wrap nav">
+  <a class="brand" href="index.html">Ashish Mali</a>
+  <nav aria-label="Main"><ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="phone.html">Hosting</a></li>
+    <li><a href="contact.html" aria-current="page">Contact</a></li>
+  </ul></nav>
+</header>
+
+<main>
+<section>
+  <div class="wrap split">
+    <div>
+      <p class="label">Contact</p>
+      <h1>Let's start a project together</h1>
+      <dl class="facts">
+        <dt>Email</dt><dd><a href="mailto:lmno3418@gmail.com">lmno3418@gmail.com</a></dd>
+        <dt>Location</dt><dd>Pune, India</dd>
+        <dt>Resume</dt><dd><a href="resume.pdf" download="CVResume_AshishMali.pdf">Download PDF</a></dd>
+      </dl>
+      <p class="muted">I usually reply within 24–48 hours.</p>
+    </div>
+    <form id="contact-form" action="mailto:lmno3418@gmail.com" method="post" enctype="text/plain">
+      <div><label for="name">What's your name?</label><input id="name" name="name" type="text" placeholder="John, nice to meet you *" required autocomplete="name"></div>
+      <div><label for="email">What's your email?</label><input id="email" name="email" type="email" placeholder="hello@company.com *" required autocomplete="email"></div>
+      <div><label for="organization">What's your organization?</label><input id="organization" name="organization" type="text" placeholder="Company Inc." autocomplete="organization"></div>
+      <fieldset><legend>What are you looking for?</legend><div class="chips">
+        <label><input type="checkbox" name="services" value="Job opportunity"><span>Job opportunity</span></label>
+        <label><input type="checkbox" name="services" value="Data Engineering"><span>Data Engineering</span></label>
+        <label><input type="checkbox" name="services" value="AI / RAG project"><span>AI / RAG project</span></label>
+        <label><input type="checkbox" name="services" value="Collaboration"><span>Collaboration</span></label>
+      </div></fieldset>
+      <div><label for="message">Your message</label><textarea id="message" name="message" rows="5" placeholder="Hello Ashish, can you help me with ... *" required></textarea></div>
+      <div><button class="btn" type="submit">Send via email app</button>
+        <p id="form-note" class="muted" role="status" hidden>Your email app should open with the message ready. If it doesn't, email lmno3418@gmail.com directly.</p></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>Let's work together</h2>
+    <p><a class="email" href="mailto:lmno3418@gmail.com">lmno3418@gmail.com</a></p>
+    <ul class="socials">
+      <li><a href="https://linkedin.com/in/lmno3418">LinkedIn</a></li>
+      <li><a href="https://github.com/lmno3418">GitHub</a></li>
+      <li><a href="https://medium.com/@lmno3418">Medium</a></li>
+      <li><a href="https://kaggle.com/lmno3418">Kaggle</a></li>
+      <li><a href="https://leetcode.com/u/lmno3418">LeetCode</a></li>
+      <li><a href="https://www.youtube.com/@lmno3418">YouTube</a></li>
+      <li><a href="https://x.com/lmno3418">X</a></li>
+      <li><a href="https://instagram.com/lmno3418">Instagram</a></li>
+    </ul>
+    <p class="meta muted">© Ashish Mali · Pune, India (IST)</p>
+    <p class="meta muted">Hosted on an old Vivo Y53 phone · <a href="phone.html">How it works &amp; live stats →</a></p>
+  </div>
+</footer>
+</body>
+</html>

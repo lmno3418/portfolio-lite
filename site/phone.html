@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hosting – Ashish Mali</title>
+<meta name="theme-color" content="#011013">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="phone.css">
+<script src="main.js" defer></script>
+<script src="phone.js" defer></script>
+</head>
+<body>
+<header class="wrap nav">
+  <a class="brand" href="index.html">Ashish Mali</a>
+  <nav aria-label="Main"><ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="phone.html" aria-current="page">Hosting</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul></nav>
+</header>
+
+<main>
+<section>
+  <div class="wrap">
+    <p class="label">Hosting</p>
+    <h1>This website runs on a phone</h1>
+    <p class="lead">This portfolio is served from an old Vivo Y53 phone on my desk, not from a cloud server. The numbers below come from that phone and refresh every 5 seconds.</p>
+  </div>
+</section>
+
+<section class="dash" id="dashboard" style="padding-top:0">
+  <div class="wrap">
+    <div class="d-head"><span id="d-sub">Android 6 · Termux</span><span id="live" class="off"><span class="d-dot"></span><span id="live-t">connecting…</span></span></div>
+    <div class="d-card d-note" id="note" role="status"></div>
+    <noscript><div class="d-card d-note show">The live numbers need JavaScript. The details of how this works are below.</div></noscript>
+    <div class="d-row"><span class="d-pill" id="s-pow"><span class="d-dot"></span><span id="s-pow-t">Power</span></span></div>
+
+    <div class="d-row">
+      <div class="d-card d-g"><h2>CPU</h2>
+        <svg viewBox="0 0 100 100" role="img" aria-label="CPU usage"><circle class="ring-bg" cx="50" cy="50" r="36"/><circle class="ring" id="cpu-ring" cx="50" cy="50" r="36" transform="rotate(-90 50 50)"/></svg>
+        <div class="gv" id="cpu-val">–</div><div class="gs" id="cpu-sub">&nbsp;</div></div>
+      <div class="d-card d-g"><h2>Memory</h2>
+        <svg viewBox="0 0 100 100" role="img" aria-label="Memory used"><circle class="ring-bg" cx="50" cy="50" r="36"/><circle class="ring" id="ram-ring" cx="50" cy="50" r="36" transform="rotate(-90 50 50)"/></svg>
+        <div class="gv" id="ram-val">–</div><div class="gs" id="ram-sub">&nbsp;</div></div>
+      <div class="d-card d-g"><h2>Battery</h2>
+        <svg viewBox="0 0 100 100" role="img" aria-label="Battery level"><circle class="ring-bg" cx="50" cy="50" r="36"/><circle class="ring" id="bat-ring" cx="50" cy="50" r="36" transform="rotate(-90 50 50)"/></svg>
+        <div class="gv" id="bat-val">–</div><div class="gs" id="bat-sub">&nbsp;</div></div>
+      <div class="d-card d-g"><h2>Storage</h2>
+        <svg viewBox="0 0 100 100" role="img" aria-label="Storage used"><circle class="ring-bg" cx="50" cy="50" r="36"/><circle class="ring" id="dsk-ring" cx="50" cy="50" r="36" transform="rotate(-90 50 50)"/></svg>
+        <div class="gv" id="dsk-val">–</div><div class="gs" id="dsk-sub">&nbsp;</div></div>
+    </div>
+
+    <div class="d-row">
+      <div class="d-card d-chart"><div class="top"><h2>CPU usage</h2><span class="now" id="cpu-now">–</span></div>
+        <svg id="c-cpu" viewBox="0 0 300 80" preserveAspectRatio="none" role="img" aria-label="CPU usage over the last 4 minutes"></svg>
+        <div class="axis"><span>4 min ago</span><span>100% = all 4 cores</span><span>now</span></div></div>
+      <div class="d-card d-chart"><div class="top"><h2>Memory used</h2><span class="now" id="ram-now">–</span></div>
+        <svg id="c-ram" viewBox="0 0 300 80" preserveAspectRatio="none" role="img" aria-label="Memory used over the last 4 minutes"></svg>
+        <div class="axis"><span>4 min ago</span><span id="ram-max">of – MB</span><span>now</span></div></div>
+      <div class="d-card d-chart"><div class="top"><h2>WiFi traffic</h2><span class="now" id="net-now">–</span></div>
+        <svg id="c-net" viewBox="0 0 300 80" preserveAspectRatio="none" role="img" aria-label="WiFi download and upload speed"></svg>
+        <div class="axis"><span>4 min ago</span><span class="key"><b style="background:#38bdf8"></b>down<b style="background:#a78bfa"></b>up</span><span id="net-max">–</span></div></div>
+      <div class="d-card d-chart"><div class="top"><h2>Temperature</h2><span class="now" id="tmp-now">–</span></div>
+        <svg id="c-tmp" viewBox="0 0 300 80" preserveAspectRatio="none" role="img" aria-label="Battery and chip temperature"></svg>
+        <div class="axis"><span>4 min ago</span><span class="key"><b style="background:#f59e0b"></b>battery<b style="background:#ef4444"></b>chip</span><span>20–60 °C</span></div></div>
+    </div>
+
+    <div class="d-row">
+      <div class="d-card d-det"><h2>System</h2>
+        <dl>
+          <dt>Uptime</dt><dd id="d-up">–</dd>
+          <dt>Load (1 / 5 / 15 min)</dt><dd id="d-load">–</dd>
+          <dt>CPU cores online</dt><dd id="d-cores">–</dd>
+          <dt>CPU clock</dt><dd id="d-mhz">–</dd>
+          <dt>Battery</dt><dd id="d-bat">–</dd>
+        </dl></div>
+      <div class="d-card d-det"><h2>Memory &amp; storage</h2>
+        <div class="d-bar" title="RAM used"><i id="b-ram"></i></div>
+        <dl>
+          <dt>RAM available</dt><dd id="d-avail">–</dd>
+          <dt>Swap used</dt><dd id="d-swap">–</dd>
+          <dt>Storage free</dt><dd id="d-free">–</dd>
+          <dt>This web server's memory</dt><dd id="d-httpd">–</dd>
+        </dl></div>
+    </div>
+    <p class="d-foot">Charts keep the last 4 minutes and start over when the page is reloaded.</p>
+  </div>
+</section>
+
+<section class="light">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <div class="specs">
+      <article class="card">
+        <p class="label">Hardware</p>
+        <h3>Vivo Y53 (model 1606)</h3>
+        <dl class="facts">
+          <dt>Chip</dt><dd>Qualcomm MSM8917, 4 cores, up to 1.4 GHz</dd>
+          <dt>Memory</dt><dd>2 GB RAM (1.9 GB usable)</dd>
+          <dt>System</dt><dd>Android 6.0.1 (Funtouch OS), stock and not rooted</dd>
+        </dl>
+      </article>
+      <article class="card">
+        <p class="label">Software stack</p>
+        <h3>Small on purpose</h3>
+        <ul>
+          <li>Termux, a Linux-style shell for Android</li>
+          <li>busybox httpd serving this site on port 8080</li>
+          <li>Plain HTML, CSS and a little JavaScript</li>
+          <li>A bash script that reads <code>/proc</code> and <code>/sys</code> and writes <code>stats.json</code></li>
+          <li>SVG charts drawn by hand, no libraries</li>
+          <li>Deployed from my laptop with <code>tar</code> over SSH</li>
+        </ul>
+      </article>
+      <article class="card">
+        <p class="label">Numbers</p>
+        <h3>Measured on the phone</h3>
+        <dl class="facts">
+          <dt>Whole site</dt><dd>about 394 KB, 28 files, images and the résumé PDF included</dd>
+          <dt>JavaScript</dt><dd>about 10 KB in total</dd>
+          <dt>Web server memory</dt><dd>about 0.3 MB (live value above)</dd>
+          <dt>Stats file</dt><dd>about 350 bytes, rewritten every 5 s</dd>
+          <dt>Sampler script</dt><dd>about 1.5% of one CPU core</dd>
+          <dt>Serving a request</dt><dd>about 0.6 ms of CPU</dd>
+        </dl>
+      </article>
+    </div>
+    <h3 style="margin-top:2rem">Why more visitors don't slow the phone down</h3>
+    <p>The numbers aren't worked out when you open the page. One small script on the phone writes them to a file every 5 seconds, and every visitor's browser just downloads that same tiny file. Your browser then turns the raw counters into percentages and draws the charts. In a test with 50 visitors polling far faster than this page does (about 235 requests per second), the script's own CPU use stayed about the same and no request failed; serving them cost about 0.6 ms of CPU each.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>Let's work together</h2>
+    <p><a class="email" href="mailto:lmno3418@gmail.com">lmno3418@gmail.com</a></p>
+    <ul class="socials">
+      <li><a href="https://linkedin.com/in/lmno3418">LinkedIn</a></li>
+      <li><a href="https://github.com/lmno3418">GitHub</a></li>
+      <li><a href="https://medium.com/@lmno3418">Medium</a></li>
+      <li><a href="https://kaggle.com/lmno3418">Kaggle</a></li>
+      <li><a href="https://leetcode.com/u/lmno3418">LeetCode</a></li>
+      <li><a href="https://www.youtube.com/@lmno3418">YouTube</a></li>
+      <li><a href="https://x.com/lmno3418">X</a></li>
+      <li><a href="https://instagram.com/lmno3418">Instagram</a></li>
+    </ul>
+    <p class="meta muted">© Ashish Mali · Pune, India (IST)</p>
+    <p class="meta muted">Hosted on an old Vivo Y53 phone · <a href="phone.html">How it works &amp; live stats →</a></p>
+  </div>
+</footer>
+</body>
+</html>

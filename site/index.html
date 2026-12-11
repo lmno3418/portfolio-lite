@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashish Mali – Software &amp; Analytics Engineer</title>
+<meta name="description" content="Ashish Mali – Software &amp; Analytics Engineer in Pune, India.">
+<meta name="theme-color" content="#011013">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+<script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("loading")}catch(e){}</script>
+<script src="main.js" defer></script>
+</head>
+<body>
+<div class="loader" aria-hidden="true">
+  <p class="loader-word" lang="en">Hello</p>
+  <p class="loader-skip">Press any key, click or tap to skip</p>
+  <div class="loader-bar"></div>
+</div>
+
+<header class="wrap nav">
+  <a class="brand" href="index.html">Ashish Mali</a>
+  <nav aria-label="Main"><ul>
+    <li><a href="index.html" aria-current="page">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="phone.html">Hosting</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul></nav>
+</header>
+
+<main>
+<section class="hero">
+  <img class="hero-art" src="img/hero-art.webp" alt="" width="360" height="360">
+  <div class="wrap">
+    <p class="label">Located in Pune, India</p>
+    <p><span class="dot" aria-hidden="true"></span>Available for opportunities</p>
+    <p><span class="dot" aria-hidden="true"></span><a href="phone.html">Served live from a Vivo phone</a></p>
+    <p class="muted">Software &amp; Analytics Engineer</p>
+    <h1>Ashish Mali</h1>
+    <p class="label">lmno3418</p>
+  </div>
+</section>
+
+<section class="light" id="intro">
+  <div class="wrap split">
+    <div>
+      <img class="photo" src="img/ashish.webp" alt="Portrait of Ashish Mali" width="600" height="600">
+      <p class="caption">Data Engineer</p>
+    </div>
+    <div>
+      <h2>Building data pipelines with Databricks &amp; Spark, and AI applications with RAG and agentic workflows.</h2>
+      <p>Ashish Mali is a Software &amp; Analytics Engineer based in Pune, India, currently a Project Student at Quorum Software, a product-based company, and a Project Trainee at Uplift Mutuals. He builds data pipelines with Databricks and Apache Spark, and AI applications with RAG and agentic workflows, while pursuing an MCA in Data Science at Savitribai Phule Pune University.</p>
+      <a class="btn" href="about.html">More about me</a>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <div class="grid">
+      <article class="card">
+        <a href="phone.html"><img src="img/phone-dashboard.webp" alt="Screenshot of the live server dashboard: CPU, memory, battery and storage rings with charts" width="900" height="506" loading="lazy"></a>
+        <p class="label">Self-hosting · Systems</p>
+        <h3>Phone-Hosted Portfolio with a Live Server Dashboard</h3>
+        <p class="meta muted">Dec 2026 · Personal homelab project</p>
+        <p>This portfolio runs on an old Vivo Y53 phone instead of a cloud server. A web server that uses under 1 MB of RAM serves a plain-HTML copy of the site, and a live dashboard charts the phone's CPU, memory, battery, temperature and network as it works.</p>
+        <details><summary>Key features</summary><ul>
+          <li>Plain HTML, CSS and a few KB of JavaScript: no build step or framework, works offline and with JavaScript off</li>
+          <li>busybox httpd on Termux (Android 6, no root) serves the site on port 8080</li>
+          <li>One sampler script writes the stats to a file every 5 seconds; every visitor reads that same file, so more viewers add no extra work on the phone</li>
+          <li>Dashboard rings and SVG charts with no chart library, written to render even on the phone's old built-in browser</li>
+        </ul></details>
+        <ul class="tags"><li>Termux</li><li>busybox httpd</li><li>Bash</li><li>Android</li><li>HTML/CSS/JS</li><li>SVG</li></ul>
+        <div class="row"><a class="btn" href="https://github.com/lmno3418/portfolio-lite">Code ↗</a><a class="btn" href="phone.html">Live stats</a></div>
+      </article>
+
+      <article class="card">
+        <a href="https://lmno3418-ai-resume-screener.streamlit.app/"><img src="img/resume-screener.webp" alt="Screenshot of the AI-Powered Resume Screening app" width="900" height="506" loading="lazy"></a>
+        <p class="label">Generative AI · Research</p>
+        <h3>AI-Powered Resume Screening and Candidate Ranking System</h3>
+        <p class="meta muted">Sep 2026 – Nov 2026 · Semester III Research Project (RP641RP), Savitribai Phule Pune University</p>
+        <p>An explainable recruitment tool that reads a job description and resume PDFs, extracts each candidate's skills, experience and education with Google Gemini, and ranks candidates with a transparent scoring formula that shows exactly why each candidate got their score.</p>
+        <details><summary>Key features</summary><ul>
+          <li>Job description pasted or uploaded (PDF, DOCX, TXT), plus bulk resume PDF upload with automatic text extraction</li>
+          <li>Semantic skill matching that understands synonyms and ignores keyword stuffing</li>
+          <li>Transparent weighted scoring (Skills 40%, Experience 30%, Relevance 20%, Education 10%) with adjustable weights</li>
+          <li>Matched skills, missing skills and a plain-English explanation for every candidate</li>
+          <li>Offline mode (keyword rules + TF-IDF) when no API key or internet is available</li>
+          <li>Screening history saved to a database with CSV export</li>
+          <li>Evaluated on 10 test resumes: 0.976 rank agreement vs 0.782 for a keyword-based (TF-IDF) baseline</li>
+        </ul></details>
+        <ul class="tags"><li>Python</li><li>Streamlit</li><li>Google Gemini API</li><li>Pydantic</li><li>PyMuPDF</li><li>scikit-learn</li><li>SQLite</li><li>pytest</li></ul>
+        <div class="row"><a class="btn" href="https://github.com/lmno3418/AI-Powered-Resume-Screening-and-Candidate-Ranking-System">Code ↗</a><a class="btn" href="https://lmno3418-ai-resume-screener.streamlit.app/">Live Demo ↗</a></div>
+      </article>
+
+      <article class="card">
+        <a href="https://lmno3418-rag-telecom-chatbot-project-telecom-chatbotapp-2i4mcz.streamlit.app/"><img src="img/screenshot.webp" alt="Screenshot of the RAG Telecom chatbot" width="900" height="562" loading="lazy"></a>
+        <p class="label">Generative AI · RAG</p>
+        <h3>RAG-Based Telecom Customer Support Chatbot</h3>
+        <p>A RAG-based telecom customer support chatbot that delivers accurate, context-aware responses for billing, connectivity, SIM services, roaming, and other telecom-related issues.</p>
+        <details><summary>Key features</summary><ul>
+          <li>Multi-source RAG pipeline for ingesting, embedding, and retrieving context</li>
+          <li>Support for 3+ diverse data sources to improve relevance and retrieval efficiency</li>
+          <li>Real-time conversational support with Groq-powered gpt-oss-120b and local LLMs</li>
+          <li>Streamlit interface for interactive customer support experiences</li>
+        </ul></details>
+        <ul class="tags"><li>LangChain</li><li>ChromaDB</li><li>Hugging Face</li><li>Groq API</li><li>Docker Model Runner</li><li>Streamlit</li></ul>
+        <div class="row"><a class="btn" href="https://github.com/lmno3418/RAG-Telecom-Chatbot">Code ↗</a><a class="btn" href="https://lmno3418-rag-telecom-chatbot-project-telecom-chatbotapp-2i4mcz.streamlit.app/">Live Demo ↗</a></div>
+      </article>
+
+      <article class="card">
+        <a href="https://lmno3418-shopping-agentic-ai-a-project-shopping-agentapp-fqpx1u.streamlit.app/"><img src="img/screenshot001.webp" alt="Screenshot of the Agentic AI Shopping Assistant" width="900" height="562" loading="lazy"></a>
+        <p class="label">Agentic AI</p>
+        <h3>Agentic AI Shopping Assistant</h3>
+        <p>An agentic AI shopping assistant that enables natural-language product search, price and organic filters, rating lookup, and order placement through interactive conversation.</p>
+        <details><summary>Key features</summary><ul>
+          <li>Natural-language shopping assistant for product discovery and filtering</li>
+          <li>Modular tool-based workflow for search, reviews, image analysis, and checkout</li>
+          <li>Persistent product and order data management with SQLite</li>
+          <li>Safe checkout testing with Groq vision and text models plus local LLMs</li>
+        </ul></details>
+        <ul class="tags"><li>Streamlit</li><li>SQLite</li><li>Docker Model Runner</li><li>Groq API</li><li>Vision Models</li><li>Local LLMs</li></ul>
+        <div class="row"><a class="btn" href="https://github.com/lmno3418/Shopping-Agentic-AI-Agent">Code ↗</a><a class="btn" href="https://lmno3418-shopping-agentic-ai-a-project-shopping-agentapp-fqpx1u.streamlit.app/">Live Demo ↗</a></div>
+      </article>
+
+      <article class="card">
+        <a href="https://huggingface.co/spaces/lmno3418/loan-default-prediction/"><img src="img/project2.webp" alt="Screenshot of the Loan Default Prediction app" width="900" height="478" loading="lazy"></a>
+        <p class="label">Machine Learning</p>
+        <h3>Loan Default Analysis &amp; Prediction System</h3>
+        <p class="meta muted">Aug 2025 – Dec 2025 · Semester End Mini Project (MP541MP), Savitribai Phule Pune University</p>
+        <p>An end-to-end ML web application for loan default analysis that performs data preprocessing, model training, prediction, and visualization through an interactive interface.</p>
+        <details><summary>Key features</summary><ul>
+          <li>Loan default prediction with a random forest classifier</li>
+          <li>Interactive dashboards for data exploration</li>
+          <li>Secure user handling and data storage in MongoDB</li>
+          <li>End-to-end pipeline from data input to prediction output</li>
+        </ul></details>
+        <ul class="tags"><li>Flask</li><li>MongoDB</li><li>scikit-learn</li><li>Plotly</li><li>Dash</li></ul>
+        <div class="row"><a class="btn" href="https://github.com/lmno3418/Loan-Default-Prediction">Code ↗</a><a class="btn" href="https://huggingface.co/spaces/lmno3418/loan-default-prediction/">Live Demo ↗</a></div>
+      </article>
+
+      <article class="card">
+        <a href="https://huggingface.co/spaces/lmno3418/Pokemon-Analysis-BattlePrediction"><img src="img/project1.webp" alt="Screenshot of the Battle Prediction PokeDex app" width="900" height="512" loading="lazy"></a>
+        <p class="label">Machine Learning · Web</p>
+        <h3>Battle Prediction ML-PokeDex WebApp</h3>
+        <p class="meta muted">Built with Atharv at Sri Balaji University, Pune</p>
+        <p>A Pokédex application with battle prediction using a random forest model, user authentication and detailed Pokémon information.</p>
+        <details><summary>Key features</summary><ul>
+          <li>Secure login and registration</li>
+          <li>Pokédex with data for hundreds of Pokémon and advanced filtering</li>
+          <li>Random-forest battle outcome prediction</li>
+        </ul></details>
+        <ul class="tags"><li>Python</li><li>Flask</li><li>Bootstrap</li><li>JavaScript</li><li>Supabase</li><li>REST API</li></ul>
+        <div class="row"><a class="btn" href="https://github.com/lmno3418/Pokemon-Analysis-Prediction">Code ↗</a><a class="btn" href="https://huggingface.co/spaces/lmno3418/Pokemon-Analysis-BattlePrediction">Live Demo ↗</a></div>
+      </article>
+
+      <article class="card">
+        <a href="https://dhs-nfhs.streamlit.app/"><img src="img/dhsnfhs.webp" alt="Screenshot of the DHS-NFHS dashboard" width="900" height="548" loading="lazy"></a>
+        <p class="label">Data Engineering · Analytics</p>
+        <h3>DHS-NFHS Data Analysis</h3>
+        <p class="meta muted">Jan 2026 – Jun 2026 · Databricks Data Engineer Internship (project data lead), MyndNova Solutions, Pune</p>
+        <p>A Databricks medallion pipeline (bronze, silver, gold) over India's National Family Health Survey (NFHS-5) that measures diabetes prevalence across states and demographics, the gap between measured and diagnosed cases, treatment coverage and remission, and a composite state health index.</p>
+        <details><summary>Key features</summary><ul>
+          <li>Delta Live Tables pipeline from raw Stata survey files to 13 gold analytics tables</li>
+          <li>Glucose-based diabetes, prediabetes and remission indicators</li>
+          <li>State, age, sex, BMI, wealth and lifestyle breakdowns with a composite health index</li>
+          <li>Live dashboard re-running the same logic in DuckDB on synthetic data, checked against the notebooks</li>
+        </ul></details>
+        <ul class="tags"><li>Databricks</li><li>PySpark</li><li>Delta Lake</li><li>DuckDB</li><li>Streamlit</li><li>Python</li></ul>
+        <div class="row"><a class="btn" href="https://github.com/lmno3418/dhs-nfhs">Code ↗</a><a class="btn" href="https://dhs-nfhs.streamlit.app/">Live Demo ↗</a></div>
+      </article>
+
+      <article class="card">
+        <a href="https://point-of-sale-analytics.streamlit.app/"><img src="img/pos.webp" alt="Diagram of the Point-of-Sale analytics pipeline" width="900" height="383" loading="lazy"></a>
+        <p class="label">Data Engineering</p>
+        <h3>Retail Data Engineering Pipeline for Point-of-Sale Analytics and Incentive Calculation</h3>
+        <p class="meta muted">Mar 2026 – May 2026 · Semester End Mini Project (MP581MP), Savitribai Phule Pune University</p>
+        <p>An automated ETL (Extract, Transform, Load) system that processes high-volume retail sales transactions from multiple store locations, performs real-time data validation and enrichment, and generates analytics for customer behaviour analysis and sales team performance evaluation.</p>
+        <details><summary>Key features</summary><ul>
+          <li>Distributed data processing with Apache Spark</li>
+          <li>AWS S3 for cloud storage</li>
+          <li>MySQL for data warehousing</li>
+          <li>Real-time analytics and accurate incentive calculation</li>
+        </ul></details>
+        <ul class="tags"><li>Apache Spark</li><li>AWS S3</li><li>MySQL</li><li>Python</li></ul>
+        <div class="row"><a class="btn" href="https://github.com/lmno3418/Point-of-Sale-Analytics-and-Incentive-Calculation">Code ↗</a><a class="btn" href="https://point-of-sale-analytics.streamlit.app/">Live Demo ↗</a></div>
+      </article>
+    </div>
+    <p style="margin-top:2rem"><a class="btn" href="https://github.com/lmno3418?tab=repositories">More projects on GitHub ↗</a></p>
+  </div>
+</section>
+
+<div class="strip" aria-hidden="true"><div class="strip-track">
+  <span>Data Engineering ✦</span><span>Databricks · Spark ✦</span><span>RAG Pipelines ✦</span><span>Agentic AI ✦</span><span>Analytics &amp; BI ✦</span><span>Python · SQL ✦</span><span>Machine Learning ✦</span><span>LLM Applications ✦</span>
+  <span>Data Engineering ✦</span><span>Databricks · Spark ✦</span><span>RAG Pipelines ✦</span><span>Agentic AI ✦</span><span>Analytics &amp; BI ✦</span><span>Python · SQL ✦</span><span>Machine Learning ✦</span><span>LLM Applications ✦</span>
+</div></div>
+
+<section id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <details class="job" open>
+      <summary><img src="img/quorum.webp" alt="" width="32" height="32">Project Student<span class="meta">Quorum Software · Internship · Sep 2026 — Present</span></summary>
+      <div class="body"><ul><li>Project student at Quorum Software, a product-based company. On-site in Pune, Maharashtra.</li></ul></div>
+    </details>
+    <details class="job">
+      <summary><img src="img/uplift-mutuals.webp" alt="" width="96" height="96">Project Trainee<span class="meta">Uplift Mutuals · Internship · Sep 2026 — Present</span></summary>
+      <div class="body"><ul><li>Project trainee at Uplift Mutuals. Remote, Pune, Maharashtra.</li></ul></div>
+    </details>
+    <details class="job">
+      <summary><img src="img/altus-cloud.webp" alt="" width="96" height="96">Analytics Engineer Intern<span class="meta">Altus Cloud Software · Internship · Jun 2026 — Sep 2026</span></summary>
+      <div class="body"><ul><li>Four-month analytics engineering internship working with Amazon Web Services (AWS). Remote, Pune/Pimpri-Chinchwad.</li></ul>
+        <ul class="tags"><li>Analytics Engineering</li><li>AWS</li></ul></div>
+    </details>
+    <details class="job">
+      <summary><img src="img/myndnova.webp" alt="" width="96" height="96">Databricks Data Engineer Intern<span class="meta">MyndNova Solutions · Internship · Jan 2026 — Jun 2026</span></summary>
+      <div class="body"><ul>
+        <li>Helped design, build and monitor 25% of the product's data pipelines.</li>
+        <li>Project data lead for an NFHS-V Indian diabetes analysis.</li>
+        <li>Six months on-site in Pune, Maharashtra.</li></ul>
+        <ul class="tags"><li>Databricks</li><li>AWS</li><li>Apache Spark</li><li>PySpark</li></ul></div>
+    </details>
+  </div>
+</section>
+
+<section class="light" id="certifications">
+  <div class="wrap">
+    <h2>Certifications &amp; Patent</h2>
+    <div class="grid">
+      <article class="card featured">
+        <p class="label">Amazon Web Services</p>
+        <h3>AWS Certified Cloud Practitioner</h3>
+        <div class="row"><a href="https://www.credly.com/badges/7f458a1a-6648-4a89-919c-90e844fdbf51">Verify credential ↗</a></div>
+      </article>
+      <article class="card">
+        <p class="label">Oracle · Nov 2026</p>
+        <h3>Oracle Cloud Infrastructure Certified AI Foundations Associate</h3>
+        <div class="row"><a href="https://catalog-education.oracle.com/ords/certview/sharebadge?id=D66AF43B4127757A7B6576918A03F5746525661923C86842B0041B58FFB34B65">Verify credential ↗</a></div>
+      </article>
+      <article class="card">
+        <p class="label">Amazon Web Services</p>
+        <h3>AWS re/Start Graduate</h3>
+        <div class="row"><a href="https://www.credly.com/badges/fcdf9116-fff1-4547-9049-45113284fe16">Verify credential ↗</a></div>
+      </article>
+      <article class="card">
+        <p class="label">Databricks</p>
+        <h3>Databricks Fundamentals</h3>
+        <div class="row"><a href="https://credentials.databricks.com/d9acb20e-b00a-494b-8db8-1c8b12d81934">Verify credential ↗</a></div>
+      </article>
+      <article class="card">
+        <p class="label">Databricks</p>
+        <h3>Databricks AI Agent Fundamentals</h3>
+        <div class="row"><a href="https://credentials.databricks.com/8b002829-a3be-40e6-a108-e5f8e7329102">Verify credential ↗</a></div>
+      </article>
+      <article class="card">
+        <p class="label">Kyoto Seika University · Sri Balaji University · Sep 2023</p>
+        <h3>Special Japanese Language Course</h3>
+        <p>Three-week Japanese language and culture course (hiragana, katakana, numbers and traditions) taught at Sri Balaji University, Pune by exchange students from Kyoto Seika University. One of 60 students selected through a merit-based test; awarded a certificate of appreciation (感謝状) on completion.</p>
+        <div class="row"><a href="img/japanese-language-course.webp">View certificate</a></div>
+      </article>
+      <article class="card featured">
+        <p class="label">Patent · 2024</p>
+        <h3>Facial Guard Smart Glasses for Secure Attendance Capture</h3>
+        <p>Inventor (Software Lead) on published patent application No. 202421016351 A. Smart glasses that use facial recognition to capture attendance securely. The idea was commended at the Arambh Season 1 competition, and a prototype is in development.</p>
+        <dl class="facts"><dt>Filed</dt><dd><time datetime="2024-03-07">7 Mar 2024</time></dd><dt>Published</dt><dd><time datetime="2024-03-29">29 Mar 2024</time></dd></dl>
+        <p class="meta muted">Indian Patent Office Journal No. 13/2024 (29/03/2024), page 73</p>
+        <div class="row"><a href="https://search.ipindia.gov.in/IPOJournal/Journal/Patent">View in IPO journal ↗</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="resume">
+  <div class="wrap">
+    <h2>Resume</h2>
+    <div class="row">
+      <a class="btn" href="resume.pdf">Open resume (PDF)</a>
+      <a class="btn" href="resume.pdf" download="CVResume_AshishMali.pdf">Download PDF</a>
+    </div>
+  </div>
+</section>
+
+<section id="blogs">
+  <div class="wrap">
+    <h2>Blogs</h2>
+    <ul class="list">
+      <li><a href="https://medium.com/@lmno3418/moving-beyond-the-prompt-9d20b57b6819"><h3>Moving Beyond the Prompt</h3>
+        <p class="muted">A beginner-friendly guide to agentic AI, RAG, local LLMs, and the modern AI stack: how AI is evolving beyond prompt-and-response into systems that retrieve knowledge, use tools, and support real-world workflows.</p><span class="meta">Read on Medium ↗</span></a></li>
+      <li><a href="https://medium.com/@lmno3418/coding-practices-that-made-my-project-cleaner-and-easier-to-manage-4ab008635a05"><h3>Coding Practices That Made My Project Cleaner and Easier to Manage</h3>
+        <p class="muted">Clean code principles, project organization, and practical techniques for building scalable and maintainable applications.</p><span class="meta">Read on Medium ↗</span></a></li>
+      <li><a href="https://medium.com/@lmno3418/why-hugging-face-spaces-is-my-new-go-to-for-deploying-large-ml-models-67d4d0651e73"><h3>Why Hugging Face Spaces is My New Go-to for Deploying Large ML Models</h3>
+        <p class="muted">Ease of deployment, cost-effectiveness and collaboration features that make Hugging Face Spaces a strong platform for sharing large ML applications.</p><span class="meta">Read on Medium ↗</span></a></li>
+      <li><a href="https://medium.com/@lmno3418/from-proof-of-concept-to-production-ready-my-end-to-end-pok%C3%A9mon-battle-ml-app-a1f1b288e539"><h3>From Proof of Concept to Production-Ready: My End-to-End Pokémon Battle ML App</h3>
+        <p class="muted">The challenges, solutions and lessons learned building a full-stack machine learning application with Flask and Supabase, from concept to deployment.</p><span class="meta">Read on Medium ↗</span></a></li>
+      <li><a href="https://medium.com/@lmno3418/why-are-trees-so-cool-the-magic-of-tree-based-models-3222e9439099"><h3>Why Are Trees So Cool? The Magic of Tree-Based Models</h3>
+        <p class="muted">Why decision trees, random forests and gradient boosting machines are powerful tools in data science, explained for beginners and practitioners alike.</p><span class="meta">Read on Medium ↗</span></a></li>
+      <li><a href="https://medium.com/@lmno3418/my-midnight-hack-deploying-a-server-side-project-from-my-phone-fca75c50dbac"><h3>My Midnight Hack: Deploying a Server-Side Project From My Phone</h3>
+        <p class="muted">Setting up and deploying a server-side application using only a smartphone.</p><span class="meta">Read on Medium ↗</span></a></li>
+      <li><a href="https://medium.com/@lmno3418/how-ai-became-my-gym-physio-rebuilding-strength-after-acl-surgery-04e4b29a31a5"><h3>How AI Became My Gym Physio: Rebuilding Strength After ACL Surgery</h3>
+        <p class="muted">Using AI tools to build a personalized rehabilitation program alongside traditional physiotherapy after ACL surgery.</p><span class="meta">Read on Medium ↗</span></a></li>
+      <li><a href="https://medium.com/@lmno3418/pep8-for-the-better-41e6b6437bdc"><h3>PEP8 for the Better</h3>
+        <p class="muted">How Python's PEP8 formatting, naming conventions and style guidelines improve readability, maintainability and collaboration.</p><span class="meta">Read on Medium ↗</span></a></li>
+    </ul>
+    <p style="margin-top:2rem"><a class="btn" href="https://medium.com/@lmno3418">All posts on Medium ↗</a></p>
+  </div>
+</section>
+
+<section class="light" id="skills">
+  <div class="wrap">
+    <h2>Skills &amp; Tools</h2>
+    <div class="skills">
+      <div><h3>Programming</h3><ul><li>Python</li><li>SQL</li><li>C</li><li>C++</li></ul></div>
+      <div><h3>Data Engineering</h3><ul><li>Databricks</li><li>Apache Spark</li><li>PySpark</li><li>ETL Pipelines</li></ul></div>
+      <div><h3>Databases</h3><ul><li>PostgreSQL</li><li>MySQL</li><li>MongoDB</li><li>ChromaDB</li></ul></div>
+      <div><h3>AI &amp; LLMs</h3><ul><li>RAG</li><li>AI Agents</li><li>LangChain</li><li>LangGraph</li><li>Prompt Engineering</li><li>Hugging Face</li></ul></div>
+      <div><h3>Frameworks</h3><ul><li>FastAPI</li><li>Flask</li><li>Streamlit</li><li>Dash</li><li>Pydantic</li></ul></div>
+      <div><h3>BI &amp; Visualization</h3><ul><li>Power BI</li><li>Tableau</li></ul></div>
+      <div><h3>Tools</h3><ul><li>Docker</li><li>Git</li><li>GitHub</li><li>Linux</li><li>Kaggle</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Frequently asked questions</h2>
+    <details><summary>Who is Ashish Mali?</summary>
+      <p>Ashish Mali is a Software &amp; Analytics Engineer based in Pune, India. He is currently a Project Student at Quorum Software, a product-based company, and a Project Trainee at Uplift Mutuals, and is pursuing an MCA in Data Science at Savitribai Phule Pune University (GPA 8/10).</p></details>
+    <details><summary>What technologies does Ashish Mali specialize in?</summary>
+      <p>Python and SQL; data engineering with Databricks, Apache Spark and PySpark; and generative AI with RAG, LangChain, LangGraph, ChromaDB and Hugging Face. He builds applications with FastAPI, Flask and Streamlit, and holds the Oracle Cloud Infrastructure AI Foundations Associate, AWS Certified Cloud Practitioner, Databricks Fundamentals and Databricks AI Agent Fundamentals certifications.</p></details>
+    <details><summary>What is the RAG-Based Telecom Customer Support Chatbot?</summary>
+      <p>A retrieval-augmented generation (RAG) chatbot that answers telecom customer questions about billing, connectivity, SIM services and roaming. It retrieves context from 3+ data sources with LangChain and ChromaDB, runs gpt-oss-120b through the Groq API or local LLMs through Docker Model Runner, and has a Streamlit interface.</p></details>
+    <details><summary>What work experience does Ashish Mali have?</summary>
+      <p>Since September 2026 he has been a Project Student at Quorum Software and a Project Trainee at Uplift Mutuals. Before that he was an Analytics Engineer Intern at Altus Cloud Software (June–September 2026), working with AWS, and a Databricks Data Engineer Intern at MyndNova Solutions (January–June 2026), where he helped design, build and monitor 25% of the product's data pipelines and was project data lead for an NFHS-V Indian diabetes analysis. He is also the inventor (software lead) on published patent application No. 202421016351 A.</p></details>
+    <details><summary>What is the AI-Powered Resume Screening and Candidate Ranking System?</summary>
+      <p>Ashish Mali's Semester III research project at Savitribai Phule Pune University: an explainable recruitment tool that extracts candidates' skills, experience and education from resume PDFs with Google Gemini and ranks them with a transparent weighted score (skills 40%, experience 30%, relevance 20%, education 10%). On 10 test resumes it reached 0.976 rank agreement, compared with 0.782 for a keyword-based TF-IDF baseline. It is built with Python, Streamlit, Pydantic, PyMuPDF, scikit-learn and SQLite.</p></details>
+    <details><summary>How can I contact or hire Ashish Mali?</summary>
+      <p>Use the <a href="contact.html">contact form</a> or email <a href="mailto:lmno3418@gmail.com">lmno3418@gmail.com</a>; he usually replies within 24–48 hours. He is also on LinkedIn and GitHub as lmno3418.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>Let's work together</h2>
+    <p><a class="email" href="mailto:lmno3418@gmail.com">lmno3418@gmail.com</a></p>
+    <ul class="socials">
+      <li><a href="https://linkedin.com/in/lmno3418">LinkedIn</a></li>
+      <li><a href="https://github.com/lmno3418">GitHub</a></li>
+      <li><a href="https://medium.com/@lmno3418">Medium</a></li>
+      <li><a href="https://kaggle.com/lmno3418">Kaggle</a></li>
+      <li><a href="https://leetcode.com/u/lmno3418">LeetCode</a></li>
+      <li><a href="https://www.youtube.com/@lmno3418">YouTube</a></li>
+      <li><a href="https://x.com/lmno3418">X</a></li>
+      <li><a href="https://instagram.com/lmno3418">Instagram</a></li>
+    </ul>
+    <p class="meta muted">© Ashish Mali · Pune, India (IST)</p>
+    <p class="meta muted">Hosted on an old Vivo Y53 phone · <a href="phone.html">How it works &amp; live stats →</a></p>
+  </div>
+</footer>
+</body>
+</html>
