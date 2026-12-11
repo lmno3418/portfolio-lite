@@ -5,7 +5,7 @@
 # into rates and charts. Deliberately no SSH status, IP, voltage or anything personal in here.
 PATH=/data/data/com.termux/files/usr/bin:$PATH
 OUT=${1:-$HOME/site/stats.json}
-INTERVAL=${2:-5}
+INTERVAL=${2:-2}
 B=/sys/class/power_supply/battery
 
 while :; do

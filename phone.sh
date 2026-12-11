@@ -33,7 +33,7 @@ case "${1:-}" in
     vivo 'cat > ~/stats-sampler.sh.new && chmod +x ~/stats-sampler.sh.new && mv ~/stats-sampler.sh.new ~/stats-sampler.sh' < stats-sampler.sh
     vivo 'cat > ~/start-site.sh && chmod +x ~/start-site.sh' < start-site.sh
     # Termux:Boot runs this at phone boot, so the site comes back after a restart.
-    vivo 'mkdir -p ~/.termux/boot && printf "#!/data/data/com.termux/files/usr/bin/sh\ntermux-wake-lock\n~/start-site.sh\n" > ~/.termux/boot/start-portfolio && chmod +x ~/.termux/boot/start-portfolio'
+    vivo 'mkdir -p ~/.termux/boot && printf "#!/data/data/com.termux/files/usr/bin/sh\ntermux-wake-lock\npgrep -x sshd >/dev/null || sshd\n~/start-site.sh\n" > ~/.termux/boot/start-portfolio && chmod +x ~/.termux/boot/start-portfolio'
     ;;
   start)
     vivo '~/start-site.sh'

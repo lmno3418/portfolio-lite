@@ -7,14 +7,14 @@ A very small version of [my portfolio](https://github.com/lmno3418/Portfolio), m
 - Nothing loads from outside, so it works offline and straight from `file://` (the live numbers on the Hosting page only appear when the phone serves it).
 - Works with JavaScript off. JS only adds the "Hello" loader, tidies the mailto contact form and drives the live dashboard.
 
-- `phone.html` ("Hosting" in the nav) is a live dashboard of the phone serving the site: CPU, memory, battery, temperature, network. It reads `stats.json`, which a small script on the phone rewrites every 5 s. Visitors only download that file, so more visitors do not mean more work for the phone (measured: 50 visitors polling at ~235 requests/s left the sampler's CPU use unchanged, about 0.6 ms of CPU per request).
+- `phone.html` ("Hosting" in the nav) is a live dashboard of the phone serving the site: CPU, memory, battery, temperature, network. It reads `stats.json`, which a small script on the phone rewrites every 2 s. Visitors only download that file, so more visitors do not mean more work for the phone (measured: 50 visitors polling at ~235 requests/s left the sampler's CPU use unchanged, about 0.6 ms of CPU per request).
 - The page and the CSS are written so they also render in the phone's own Chrome 55 (no flex `gap`, grid, `inset`, `clamp()` without a fallback, ...).
 
 ## Layout
 
 ```
 site/               the website (this is all the phone needs; stats.json is created on the phone)
-stats-sampler.sh    runs on the phone, writes ~/site/stats.json every 5 s
+stats-sampler.sh    runs on the phone, writes ~/site/stats.json every 2 s
 start-site.sh       runs on the phone, starts the web server and the sampler
 watchdog.sh         runs on the laptop every minute, restarts the above if they died
 systemd/            the timer and service that run watchdog.sh

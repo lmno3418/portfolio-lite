@@ -1,7 +1,7 @@
 // Live stats for phone.html. Plain ES5 on purpose: the phone's own browser is Chrome 55.
-// stats.json is written every 5 s by a script on the phone; every visitor reads that same file.
+// stats.json is written every 2 s by a script on the phone; every visitor reads that same file.
 (function () {
-  var N = 48, EP = "stats.json", IV = 5000, STALE = 20000;   // 48 samples x 5 s = 4 minutes of history
+  var N = 120, EP = "stats.json", IV = 2000, STALE = 10000;   // 120 samples x 2 s = 4 minutes of history
   var H = { cpu: [], ram: [], rx: [], tx: [], bt: [], ct: [] }, prev = null, timer = null;
   function $(id) { return document.getElementById(id); }
   function push(a, v) { a.push(v); if (a.length > N) a.shift(); }
