@@ -1,0 +1,6 @@
+[Unit]
+Description=Restart the phone-hosted portfolio if it is down
+
+[Service]
+Type=oneshot
+ExecStart=/home/lmno3418/lmno3418/portfolio-lite/watchdog.sh

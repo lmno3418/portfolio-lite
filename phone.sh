@@ -1,6 +1,6 @@
 #!/bin/bash
 # Run on the laptop. Talks to the Vivo phone through `vivo` (~/.local/bin/vivo).
-#   ./phone.sh deploy   copy site/ to the phone's ~/site and stats-sampler.sh to ~/ (restart to use a new sampler)
+#   ./phone.sh deploy   copy site/ to the phone's ~/site, the scripts to ~/ and the boot script (restart to use a new sampler)
 #   ./phone.sh start    busybox httpd on port 8080 + the stats sampler (writes ~/site/stats.json every 5 s)
 #   ./phone.sh stop     stop both
 #   ./phone.sh status   is it running, and where to open it
@@ -31,10 +31,12 @@ case "${1:-}" in
       printf "E404:$HOME/site/404.html\n.webp:image/webp\n.pdf:application/pdf\n" > ~/httpd.conf && du -sh ~/site'
     # New inode via mv: a running bash reads its script lazily and must not see it change in place.
     vivo 'cat > ~/stats-sampler.sh.new && chmod +x ~/stats-sampler.sh.new && mv ~/stats-sampler.sh.new ~/stats-sampler.sh' < stats-sampler.sh
+    vivo 'cat > ~/start-site.sh && chmod +x ~/start-site.sh' < start-site.sh
+    # Termux:Boot runs this at phone boot, so the site comes back after a restart.
+    vivo 'mkdir -p ~/.termux/boot && printf "#!/data/data/com.termux/files/usr/bin/sh\ntermux-wake-lock\n~/start-site.sh\n" > ~/.termux/boot/start-portfolio && chmod +x ~/.termux/boot/start-portfolio'
     ;;
   start)
-    vivo "pgrep -f '$MATCH' >/dev/null || busybox httpd -p $PORT -h ~/site -c ~/httpd.conf"
-    vivo "pgrep -f '$SAMPLER' >/dev/null || (nohup ~/stats-sampler.sh >/dev/null 2>&1 </dev/null &)"
+    vivo '~/start-site.sh'
     echo "running"; urls
     ;;
   stop)

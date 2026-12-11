@@ -15,6 +15,9 @@ A very small version of [my portfolio](https://github.com/lmno3418/Portfolio), m
 ```
 site/               the website (this is all the phone needs; stats.json is created on the phone)
 stats-sampler.sh    runs on the phone, writes ~/site/stats.json every 5 s
+start-site.sh       runs on the phone, starts the web server and the sampler
+watchdog.sh         runs on the laptop every minute, restarts the above if they died
+systemd/            the timer and service that run watchdog.sh
 phone.sh            deploy and run it on the phone
 PLAN.md             the plan and the decisions behind it
 ```
@@ -39,6 +42,19 @@ With the USB cable in, open `http://localhost:8080` on the laptop (adb forward).
 The server does not start by itself after a phone reboot, and Android sometimes kills Termux (and with it the server and the sampler); run `./phone.sh start` again. If the sampler stops, the Hosting page says the numbers stopped updating.
 
 After changing `stats-sampler.sh`, run `./phone.sh stop` then `start` so the new version is used.
+
+### Keeping it up
+
+Funtouch (the phone's Android skin) kills Termux now and then. Three things help:
+
+- **Phone setting (the one that mattered):** iManager, "High background power consumption" must allow *Termux* and *Termux:Boot*. Termux holds a wake lock, so Vivo's `abe` otherwise treats it as a power hog and kills it. Autostart must be on for both too.
+- **After a phone reboot:** `phone.sh deploy` also installs a Termux:Boot script (`~/.termux/boot/start-portfolio`) that runs `~/start-site.sh`. Not tested with a real reboot yet.
+- **Laptop watchdog** (`watchdog.sh`, runs every minute): if the server is down or `stats.json` is older than 30 s, it runs `phone.sh start`, which also reopens Termux. It needs the laptop on and the phone on USB. Install:
+  ```bash
+  mkdir -p ~/.config/systemd/user && cp systemd/* ~/.config/systemd/user/
+  systemctl --user daemon-reload && systemctl --user enable --now phone-watchdog.timer
+  journalctl --user -u phone-watchdog --since today   # one "down ... restarting" line per kill
+  ```
 
 ## Updating the content
 
